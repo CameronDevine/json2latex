@@ -44,8 +44,9 @@ class python2latex:
             obj (dict or list): The Python object to make accessible in LaTeX.
         """
         self._tex += "\\makeatletter%\n"
-        self._to_convert = {0: obj}
+        self._to_convert = {0: (obj, [])}
         self._index = 1
+        self._path = []
         while len(self._to_convert):
             self._convert()
         self._tex += "%\n\\makeatother%"
@@ -68,7 +69,7 @@ class python2latex:
         processing.
         """
         ind = list(self._to_convert.keys())[0]
-        obj = self._to_convert.pop(ind)
+        obj, path = self._to_convert.pop(ind)
 
         self._tex += (
             "\\newcommand"
@@ -89,7 +90,7 @@ class python2latex:
             iterator = enumerate(obj)
         elif isinstance(obj, dict):
             iterator = obj.items()
-        self._add_options(ind, iterator)
+        self._add_options(ind, iterator, path=path)
 
         self._nl(1)
         self._tex += "\\fi"
@@ -98,7 +99,7 @@ class python2latex:
         self._nl()
         self._tex += "}"
 
-    def _add_options(self, ind, iterator):
+    def _add_options(self, ind, iterator, path=[]):
         """Adds a set of elements to the current command.
 
         Args:
@@ -118,7 +119,7 @@ class python2latex:
 
             if isinstance(value, (list, dict)):
                 self._let_out(ind, self._index)
-                self._to_convert.update({self._index: value})
+                self._to_convert.update({self._index: (value, path + [name])})
                 self._index += 1
             else:
                 self._def_out(ind, value)
@@ -127,7 +128,17 @@ class python2latex:
             self._tex += "\\else%"
             self._nl(3)
 
-        self._tex += "\\PackageWarning{json2latex}{Undefined query `#1'}%"
+        self._tex += (
+            "\\PackageWarning{json2latex}{Undefined query `\\"
+            + self._name
+            + ((
+                "["
+                + "][".join(str(el) for el in path)
+                + "]"
+            ) if path else "")
+            + "[#1]'}%"
+        )
+        self._nl(2)
         self._def_out(ind, "??")
         self._nl(2)
 
