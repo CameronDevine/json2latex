@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "json2latex"
-version = "0.1.0"
+version = "0.0.3"
 description = "A package for converting JSON and other similar structures to a format accessible using LaTeX."
 readme = "README.md"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
-authors = [{name = "Cameron Devine", email = "camdev@uw.edu"}]
+authors = [{name = "Cameron Devine", email = "camerondtrain@gmail.com"}]
 classifiers = [
     "Operating System :: OS Independent",
     "Topic :: Text Processing :: Markup :: LaTeX",
@@ -30,7 +30,7 @@ testpaths = ["test"]
 python_files = ["test.py", "test_*.py", "*_test.py"]
 
 [tool.bumpversion]
-current_version = "0.1.0"
+current_version = "0.0.3"
 commit = true
 tag = true
 tag_name = "{new_version}"
