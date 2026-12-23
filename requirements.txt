@@ -3,3 +3,6 @@ black
 sphinx_rtd_theme
 sphinx
 setuptools
+build
+bump-my-version
+pytest
